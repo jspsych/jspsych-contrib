@@ -84,7 +84,7 @@ type Info = typeof info;
  * Plugin to administer a speeded tapping test on PC or mobile devices.
  *
  * @author Victor Navarro
- * @see {@link https://github.com/jspsych/jspsych-contrib/packages/plugin-tapping-speeded/README.md}
+ * @see {@link https://github.com/jspsych/jspsych-contrib/blob/main/packages/plugin-tapping-speeded/README.md}
  */
 class TappingSpeededPlugin implements JsPsychPlugin<Info> {
   static info = info;

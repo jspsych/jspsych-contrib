@@ -21,8 +21,8 @@ In addition to the [parameters available in all plugins](https://www.jspsych.org
 | `wait_for_sync` | `BOOL` | `true` | Wait until the participant is synchronised with the cue before starting the uncued portion. |
 | `sync_tolerance` | `INT` | `150` | Maximum asynchrony (ms) to count a tap as in sync. Used only if `wait_for_sync` is `true`. |
 | `num_taps_for_sync` | `INT` | `3` | Number of consecutive in-sync taps required. Used only if `wait_for_sync` is `true`. |
-| `sync_timeout` | `INT` | `-1` | Sync timeout (in milliseconds) for determining if the participant fails to sync with the cue within the allowed time. Only used if wait_for_sync is true. If set to -1, there is no timeout. |
-| `failed_sync_html` | `HTML_STRING` | `<div id="failed-sync" style="font-size:16pt;">Failed to sync!</div>` | Failed sync screen HTML content |
+| `sync_timeout` | `INT` | `-1` | Sync timeout (in milliseconds) to end the sync routine if the participant fails to sync within the allowed time. Only used if wait_for_sync is true. If set to -1, there is no timeout. |
+| `failed_sync_html` | `HTML_STRING` | `<div id="failed-sync" style="font-size:16pt;">Failed to sync!</div>` | Failed sync screen HTML content shown upon sync failure. |
 | `show_progress` | `BOOL` | `true` | Show a progress bar during the uncued portion. |
 | `progress_interval` | `INT` | `2000` | Progress-bar update interval (ms). No effect if `show_progress` is `false`. |
 | `debug` | `BOOL` | `false` | Print cue, tap and sync information to the console. |
@@ -36,9 +36,9 @@ In addition to the [default data collected by all plugins](https://www.jspsych.o
 | --- | --- | --- |
 | `cue_onsets` | `{cued: number[], uncued: number[]}` | Cue onset times (ms), relative to the start of each portion. The `uncued` values are the times the cue would have occurred. |
 | `tap_onsets` | `{cued: number[], uncued: number[]}` | Tap times (ms), relative to the start of each portion. |
-| `tap_asyncs` | `{cued: number[], uncued: number[]}` | Asynchrony (ms) between each tap and the nearest cue. |
-| `avg_cued_async` | `number` | Average tap asynchrony during the cued portion of the trial. May be null/undefined if no taps were made.
-| `avg_uncued_async` | `number` | Average tap asynchrony during the uncued portion of the trial. May be null/undefined if no taps were made.
+| `tap_asyncs` | `{cued: number[], uncued: number[]}` | Asynchrony (ms; signed) between each tap and the nearest cue. If negative, the nearest cue is in the future. If positive, the nearest cue is in the past. |
+| `avg_cued_async` | `number` | Average tap asynchrony during the cued portion of the trial. Signed (see `tap_asyncs`). May be null/undefined if no taps were made.
+| `avg_uncued_async` | `number` | Average tap asynchrony during the uncued portion of the trial. Signed (see `tap_asyncs`). May be null/undefined if no taps were made.
 | `failed_sync` | `boolean` | Whether the participant failed to sync with the cue during the trial. Only relevant if wait_for_sync is true.
 
 ## Install

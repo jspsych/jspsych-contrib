@@ -162,6 +162,85 @@ describe("tapping-timed", () => {
       expect(data.failed_sync).toBe(false);
       expect(data.tap_onsets.cued.length).toBeGreaterThan(2); // only three taps for a pass
     });
+
+    it("should sync if rushing", async () => {
+      const { expectFinished, getHTML, getData, displayElement, jsPsych } = await startTimeline([
+        {
+          type: jsPsychTappingTimed,
+          wait_for_sync: true,
+          sync_timeout: 5000,
+          intercue_interval: 750,
+          sync_tolerance: 150,
+          num_taps_for_sync: 3,
+          cued_duration: 10,
+        },
+      ]);
+      jest.advanceTimersByTimeAsync(650); // misses the first cue but rushes the second by 100ms
+      for (let i = 0; i < 10; i++) {
+        await jest.advanceTimersByTimeAsync(750);
+        await keyHelper(" ");
+      }
+      await jest.advanceTimersByTimeAsync(2000);
+      await expectFinished();
+      const data = getData().values()[0];
+      expect(data.failed_sync).toBe(false);
+      expect(data.tap_onsets.cued.length).toBeGreaterThan(2); // only three taps for a pass
+    });
+
+    it("should sync if dragging", async () => {
+      const { expectFinished, getHTML, getData, displayElement, jsPsych } = await startTimeline([
+        {
+          type: jsPsychTappingTimed,
+          wait_for_sync: true,
+          sync_timeout: 5000,
+          intercue_interval: 750,
+          sync_tolerance: 150,
+          num_taps_for_sync: 3,
+          cued_duration: 10,
+        },
+      ]);
+      jest.advanceTimersByTimeAsync(100); // drags on the first cue by 100ms
+      for (let i = 0; i < 10; i++) {
+        await jest.advanceTimersByTimeAsync(750);
+        await keyHelper(" ");
+      }
+      await jest.advanceTimersByTimeAsync(2000);
+      await expectFinished();
+      const data = getData().values()[0];
+      expect(data.failed_sync).toBe(false);
+      expect(data.tap_onsets.cued.length).toBeGreaterThan(2); // only three taps for a pass
+    });
+
+    it("should sync if dragging and rushing", async () => {
+      const { expectFinished, getHTML, getData, displayElement, jsPsych } = await startTimeline([
+        {
+          type: jsPsychTappingTimed,
+          wait_for_sync: true,
+          sync_timeout: 5000,
+          intercue_interval: 750,
+          sync_tolerance: 150,
+          num_taps_for_sync: 3,
+          cued_duration: 10,
+        },
+      ]);
+      var rushing = false;
+      for (let i = 0; i < 10; i++) {
+        if (!rushing) {
+          rushing = true;
+          await jest.advanceTimersByTimeAsync(100);
+        } else {
+          await jest.advanceTimersByTimeAsync(550);
+          rushing = false;
+        }
+        await keyHelper(" ");
+        if (!rushing) await jest.advanceTimersByTimeAsync(850);
+      }
+      await jest.advanceTimersByTimeAsync(2000);
+      await expectFinished();
+      const data = getData().values()[0];
+      expect(data.failed_sync).toBe(false);
+      expect(data.tap_onsets.cued.length).toBeGreaterThan(2); // only three taps for a pass
+    });
   });
 
   describe("data logging", () => {

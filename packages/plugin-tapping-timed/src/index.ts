@@ -143,7 +143,7 @@ const info = <const>{
     avg_uncued_async: {
       type: ParameterType.FLOAT,
     },
-    /** Wheter the participant failed to sync with the cue during the trial. Only relevant if wait_for_sync is true. */
+    /** Whether the participant failed to sync with the cue during the trial. Only relevant if wait_for_sync is true. */
     failed_sync: {
       type: ParameterType.BOOL,
     },
@@ -160,7 +160,7 @@ type Info = typeof info;
  * Plugin to administer a timed tapping test on PC or mobile devices.
  *
  * @author Victor Navarro
- * @see {@link https://github.com/jspsych/jspsych-contrib/packages/plugin-tapping-timed/README.md}
+ * @see {@link https://github.com/jspsych/jspsych-contrib/blob/main/packages/plugin-tapping-timed/README.md}
  */
 class TappingTimedPlugin implements JsPsychPlugin<Info> {
   static info = info;
@@ -342,15 +342,14 @@ class TappingTimedPlugin implements JsPsychPlugin<Info> {
             const k1 = t - pastCue; // time since last cue
             const k2 = t - nextCue; // time until next cue
             const asyn = Math.round(Math.min(Math.abs(k1), Math.abs(k2))); // asynchrony relative to nearest cue
+            const sasyn = Math.round(Math.abs(k1) > Math.abs(k2) ? k2 : k1);
             tapWindow.push(asyn);
-            var sasyn = Math.abs(k1) > Math.abs(k2) ? k2 : k1;
-            var sasyn = Math.round(sasyn);
             tapAsyncs.cued.push(sasyn);
             tapOnsets.cued.push(taponset);
             if (trial.debug) console.log(`sync; t: ${t}, pastCue: ${pastCue}, nextCue: ${nextCue}`);
             if (trial.debug) console.log(`sync; k1: ${k1}, k2: ${k2}, asyn: ${asyn}`);
             if (asyn <= trial.sync_tolerance) {
-              if (k1 < k2) {
+              if (Math.abs(k1) < Math.abs(k2)) {
                 tapCount = !tappedPast ? tapCount + 1 : 0; // punishes spamming
                 tappedPast = true;
               } else {
