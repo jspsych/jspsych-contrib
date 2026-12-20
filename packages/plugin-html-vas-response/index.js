@@ -197,6 +197,7 @@ var jsPsychHtmlVasResponse = (function (jspsych) {
       this.jsPsych = jsPsych;
     }
     trial(display_element, trial) {
+      const jsPsych = this.jsPsych;
       // constrain hline_pct to < 100
       if (trial.hline_pct > 100) {
         console.log("hline_pct is greater than 100! This makes no sense. Setting to 100.");
@@ -480,7 +481,7 @@ var jsPsychHtmlVasResponse = (function (jspsych) {
 
       // hide stimulus if stimulus_duration is set
       if (trial.stimulus_duration !== null) {
-        jspsych.pluginAPI.setTimeout(function () {
+        jsPsych.pluginAPI.setTimeout(function () {
           var stim = document.getElementById("jspsych-html-vas-response-stimulus");
           stim.style.visibility = "hidden";
         }, trial.stimulus_duration);
@@ -488,7 +489,7 @@ var jsPsychHtmlVasResponse = (function (jspsych) {
 
       // end trial if trial_duration is set
       if (trial.trial_duration !== null) {
-        jspsych.pluginAPI.setTimeout(end_trial, trial.trial_duration);
+        jsPsych.pluginAPI.setTimeout(end_trial, trial.trial_duration);
       }
 
       var startTime = performance.now();
