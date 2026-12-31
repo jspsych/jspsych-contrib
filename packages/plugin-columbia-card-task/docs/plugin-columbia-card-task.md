@@ -6,36 +6,39 @@ The Columbia Card Task measures risk preferences through choices in a card game.
 
 In addition to the [parameters available in all plugins](https://www.jspsych.org/latest/overview/plugins#parameters-available-in-all-plugins), this plugin accepts the following parameters. Parameters with a default value of undefined must be specified. Other parameters can be left unspecified if the default value is acceptable.
 
-| Parameter           | Type             | Default Value      | Description                              |
-| ------------------- | ---------------- | ------------------ | ---------------------------------------- |
-| num_cards           | INT              | 32                 | Total number of cards in the deck.      |
-| num_loss_cards      | INT              | *undefined*        | Number of cards that result in a loss. Must be specified. |
-| points_per_card     | INT              | 10                 | Points gained for each safe card turned. |
-| loss_amount         | INT              | *undefined*        | Points lost when a loss card is turned. Must be specified. |
-| cards_per_row       | INT              | 8                  | Number of cards displayed per row.      |
-| card_width          | INT              | 60                 | Width of each card in pixels.           |
-| card_height         | INT              | 80                 | Height of each card in pixels.          |
-| card_spacing        | INT              | 5                  | Spacing between cards in pixels.        |
-| prompt              | HTML_STRING      | ""                 | Prompt displayed above the cards.       |
-| show_points         | BOOL             | true               | Whether to display current points.      |
-| show_cards_remaining| BOOL             | true               | Whether to display number of cards remaining. |
-| show_loss_cards     | BOOL             | true               | Whether to display number of loss cards. |
-| trial_duration      | INT              | null               | Duration of trial (ms). If null, trial continues until participant chooses to stop. |
-| response_ends_trial | BOOL             | true               | Whether clicking "Stop" button ends the trial. |
-| button_label        | STRING           | "Stop and Keep Points" | Label for the stop button.        |
+| Parameter            | Type   | Default Value | Description |
+| -------------------- | ------ | ------------- | ----------- |
+| num_cards            | INT    | 32            | Number of cards to display in the grid. |
+| num_loss_cards       | INT    | 3             | Number of loss cards in the deck. |
+| grid_columns         | INT    | 8             | Number of columns in the card grid. |
+| card_width           | INT    | 60            | Card width in pixels. |
+| card_height          | INT    | 80            | Card height in pixels. |
+| flip_duration        | INT    | 300           | Duration of the card flip animation in milliseconds. |
+| loss_value           | INT    | -250          | Points added to the score when a loss card is selected. Use a negative number to take points away. |
+| gain_value           | INT    | 10            | Points added to the score when a gain card is selected. |
+| instructions         | STRING | "Tap the cards to flip them over. Gain cards give you points, loss cards lose points!" | Text displayed above the cards. Can contain HTML. |
+| gain_cards_label     | STRING | "Gain Cards"  | Label for the gain cards in the information panel. |
+| loss_cards_label     | STRING | "Loss Cards"  | Label for the loss cards in the information panel. |
+| score_label          | STRING | "Points:"     | Label for the score display. |
+| continue_button_text | STRING | "Stop"        | Text for the button that ends the trial. |
+| card_front_symbol    | STRING | "?"           | Symbol displayed on cards that have not been flipped. |
+| starting_score       | INT    | 0             | Score at the start of the trial. |
+
+The trial ends when the participant clicks the button. Selecting a loss card does not end the trial.
 
 ## Data Generated
 
 In addition to the [default data collected by all plugins](https://www.jspsych.org/latest/overview/plugins#data-collected-by-all-plugins), this plugin collects the following data for each trial.
 
-| Name      | Type    | Value                                    |
-| --------- | ------- | ---------------------------------------- |
-| cards_turned | INT   | Number of cards the participant turned before stopping. |
-| points_earned | INT  | Total points earned from safe cards.    |
-| hit_loss_card | BOOL | Whether the participant hit a loss card. |
-| final_score | INT   | Final score (points earned minus loss if applicable). |
-| rt         | FLOAT   | Response time in milliseconds for the decision to stop. |
-| card_sequence | ARRAY | Sequence of card outcomes (safe/loss) in order turned. |
+| Name             | Type  | Value |
+| ---------------- | ----- | ----- |
+| cards_clicked    | ARRAY | Index of each card that was clicked, in the order they were clicked. Indices start at 0 and follow the grid from left to right, top to bottom. |
+| click_order      | ARRAY | Position of each click in the sequence, starting at 0. |
+| total_clicks     | INT   | Total number of cards clicked. |
+| response_times   | ARRAY | Time of each card click, in milliseconds from the start of the trial. |
+| card_values      | ARRAY | Value of every card in the grid, by card index. |
+| total_points     | INT   | Score at the end of the trial, including `starting_score`. |
+| points_per_click | ARRAY | Points gained or lost with each click. |
 
 ## Install
 
@@ -68,12 +71,12 @@ import ColumbiaCardTask from "@jspsych-contrib/plugin-columbia-card-task";
 
 ```javascript
 var trial = {
-  type: jsPsychColumbiaCardTask,
+  type: jsPsychPluginColumbiaCardTask,
   num_cards: 32,
   num_loss_cards: 3,
-  points_per_card: 10,
-  loss_amount: 250,
-  prompt: "<p>Click on cards to turn them over. You gain points for each safe card, but lose points if you hit a loss card. You can stop at any time to keep your points.</p>"
+  gain_value: 10,
+  loss_value: -250,
+  instructions: "<p>Click on cards to turn them over. You gain points for each gain card, but lose points for each loss card. You can stop at any time.</p>"
 }
 ```
 
@@ -81,13 +84,13 @@ var trial = {
 
 ```javascript
 var high_risk_trial = {
-  type: jsPsychColumbiaCardTask,
+  type: jsPsychPluginColumbiaCardTask,
   num_cards: 24,
   num_loss_cards: 6,
-  points_per_card: 15,
-  loss_amount: 300,
-  cards_per_row: 6,
-  button_label: "Cash Out",
-  prompt: "<p><strong>High Risk Round:</strong> More loss cards, but higher rewards!</p>"
+  gain_value: 15,
+  loss_value: -300,
+  grid_columns: 6,
+  continue_button_text: "Cash Out",
+  instructions: "<p><strong>High Risk Round:</strong> More loss cards, but higher rewards!</p>"
 }
 ```
