@@ -38,7 +38,7 @@
   "bugs": {
     "url": "https://github.com/jspsych/jspsych-contrib/issues"
   },
-  "homepage": "/plugin-spatial-nback/README.md",
+  "homepage": "https://github.com/jspsych/jspsych-contrib/tree/main/packages/plugin-spatial-nback",
   "dependencies": {
     "jspsych": "^8.2.1"
   },

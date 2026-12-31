@@ -24,8 +24,8 @@
   },
   "repository": {
     "type": "git",
-    "url": "",
-    "directory": "./"
+    "url": "git+https://github.com/jspsych/jspsych-contrib.git",
+    "directory": "packages/plugin-slide-to-continue"
   },
   "keywords": [
     "jsPsych"
@@ -36,9 +36,9 @@
   },
   "license": "MIT",
   "bugs": {
-    "url": "/issues"
+    "url": "https://github.com/jspsych/jspsych-contrib/issues"
   },
-  "homepage": "/plugin-slider/README.md",
+  "homepage": "https://github.com/jspsych/jspsych-contrib/tree/main/packages/plugin-slide-to-continue",
   "dependencies": {
     "jspsych": "^8.2.2"
   },
