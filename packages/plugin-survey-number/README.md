@@ -28,7 +28,7 @@ jsPsych v8.0. For compatibility with jsPsych v7.0, use version 1.0.0 of this plu
 
 ## Documentation
 
-See [documentation](https://github.com/jspsych/jspsych-contrib/blob/main/packages/plugin-survey-number/docs/jspsych-survey-number.md)
+See [documentation](https://github.com/jspsych/jspsych-contrib/blob/main/packages/plugin-survey-number/docs/survey-number.md)
 
 ## Author / Citation
 

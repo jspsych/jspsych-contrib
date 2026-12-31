@@ -28,7 +28,7 @@ jsPsych 8.0.0
 
 ## Documentation
 
-See [documentation](https://github.com/jspsych/jspsych-contrib/blob/main/packages/plugin-stop-signal/docs/jspsych-stop-signal.md)
+See [documentation](https://github.com/jspsych/jspsych-contrib/blob/main/packages/plugin-stop-signal/docs/plugin-stop-signal.md)
 
 ## Author / Citation
 

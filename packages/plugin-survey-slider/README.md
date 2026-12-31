@@ -31,7 +31,7 @@ jsPsych v8.0. For compatibility with jsPsych v7.0, use version 1.0.0 of this plu
 
 ## Documentation
 
-See [documentation](https://github.com/jspsych/jspsych-contrib/blob/main/packages/plugin-survey-slider/docs/jspsych-survey-slider.md)
+See [documentation](https://github.com/jspsych/jspsych-contrib/blob/main/packages/plugin-survey-slider/docs/survey-slider.md)
 
 ## Author / Citation
 
