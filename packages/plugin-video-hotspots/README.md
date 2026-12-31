@@ -19,7 +19,7 @@ npm i @jspsych-contrib/plugin-video-hotspots
 ```
 
 ```js
-import jsPsychVideoHotspots from '@jspsych/plugin-video-hotspots';
+import jsPsychVideoHotspots from '@jspsych-contrib/plugin-video-hotspots';
 ```
 
 ## Compatibility

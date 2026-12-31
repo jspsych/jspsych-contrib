@@ -9,7 +9,7 @@ Motor tracking task requiring continuous tracking of a moving target with mouse 
 ### In browser
 
 ```html
-<script src="https://unpkg.com/@jspsych-contrib/plugin-pursuit-rotor">
+<script src="https://unpkg.com/@jspsych-contrib/plugin-pursuit-rotor"></script>
 ```
 
 ### Via NPM
@@ -19,7 +19,7 @@ npm install @jspsych-contrib/plugin-pursuit-rotor
 ```
 
 ```js
-import jsPsychPursuitRotor from "plugin-pursuit-rotor";
+import jsPsychPursuitRotor from "@jspsych-contrib/plugin-pursuit-rotor";
 ```
 
 ## Compatibility
@@ -28,7 +28,7 @@ import jsPsychPursuitRotor from "plugin-pursuit-rotor";
 
 ## Documentation
 
-See [documentation](https://github.com/jspsych/jspsych-contrib/blob/main/packages/plugin-pursuit-rotor/README.md)
+See [documentation](https://github.com/jspsych/jspsych-contrib/blob/main/packages/plugin-pursuit-rotor/docs/plugin-pursuit-rotor.md)
 
 ## Author / Citation
 

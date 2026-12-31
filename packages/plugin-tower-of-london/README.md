@@ -9,7 +9,7 @@ A jsPsych plugin for Tower of London/Hanoi style puzzle tasks. Participants move
 ### In browser
 
 ```html
-<script src="https://unpkg.com/@jspsych-contrib/plugin-tower-of-london">
+<script src="https://unpkg.com/@jspsych-contrib/plugin-tower-of-london"></script>
 ```
 
 ### Via NPM

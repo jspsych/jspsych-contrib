@@ -9,7 +9,7 @@ An interactable and responsive numpad supporting both touch and keyboard interac
 ### In browser
 
 ```html
-<script src="https://unpkg.com/@jspsych-contrib/plugin-numpad">
+<script src="https://unpkg.com/@jspsych-contrib/plugin-numpad"></script>
 ```
 
 ### Via NPM
@@ -28,7 +28,7 @@ import jsPsychNumpad from "@jspsych-contrib/plugin-numpad";
 
 ## Documentation
 
-See [documentation](https://github.com/jspsych/jspsych-contrib/blob/main/packages/plugin-numpad/README.md)
+See [documentation](https://github.com/jspsych/jspsych-contrib/blob/main/packages/plugin-numpad/docs/plugin-numpad.md)
 
 ## Author / Citation
 

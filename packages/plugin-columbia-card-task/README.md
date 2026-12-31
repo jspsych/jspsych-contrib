@@ -9,7 +9,7 @@ The Columbia Card Task measures risk preferences through choices in a card game.
 ### In browser
 
 ```html
-<script src="https://unpkg.com/@jspsych-contrib/plugin-columbia-card-task">
+<script src="https://unpkg.com/@jspsych-contrib/plugin-columbia-card-task"></script>
 ```
 
 ### Via NPM
@@ -19,7 +19,7 @@ npm install @jspsych-contrib/plugin-columbia-card-task
 ```
 
 ```js
-import jsPsychPluginColumbiaCardTask from "plugin-columbia-card-task";
+import jsPsychPluginColumbiaCardTask from "@jspsych-contrib/plugin-columbia-card-task";
 ```
 
 ## Compatibility
@@ -28,7 +28,7 @@ import jsPsychPluginColumbiaCardTask from "plugin-columbia-card-task";
 
 ## Documentation
 
-See [documentation](https://github.com/jspsych/jspsych-contrib/blob/main/packages/plugin-columbia-card-task/README.md)
+See [documentation](https://github.com/jspsych/jspsych-contrib/blob/main/packages/plugin-columbia-card-task/docs/plugin-columbia-card-task.md)
 
 ## Author / Citation
 

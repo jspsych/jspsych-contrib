@@ -19,7 +19,7 @@ npm i @jspsych-contrib/plugin-image-hotspots
 ```
 
 ```js
-import jsPsychImageHotspots from '@jspsych/plugin-image-hotspots';
+import jsPsychImageHotspots from '@jspsych-contrib/plugin-image-hotspots';
 ```
 
 ## Compatibility

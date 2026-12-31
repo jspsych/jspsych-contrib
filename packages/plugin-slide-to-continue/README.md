@@ -17,13 +17,13 @@ The `plugin-slide-to-continue` is a jsPsych plugin that creates an interactive s
 ### Using npm
 
 ```bash
-npm install plugin-slide-to-continue
+npm install @jspsych-contrib/plugin-slide-to-continue
 ```
 
 ### Using a CDN
 
 ```html
-<script src="https://unpkg.com/plugin-slide-to-continue@latest/dist/index.browser.min.js"></script>
+<script src="https://unpkg.com/@jspsych-contrib/plugin-slide-to-continue@latest/dist/index.browser.min.js"></script>
 ```
 
 ## Compatibility

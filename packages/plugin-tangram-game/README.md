@@ -11,7 +11,7 @@ A child-friendly tangram game with click-and-click interface and potential for c
 ### In browser
 
 ```html
-<script src="https://unpkg.com/@jspsych-contrib/plugin-tangram-game">
+<script src="https://unpkg.com/@jspsych-contrib/plugin-tangram-game"></script>
 ```
 
 ### Via NPM

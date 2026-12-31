@@ -9,7 +9,7 @@ Extention of the survey-likert plugin to enable the use of the SD method.
 ### In browser
 
 ```html
-<script src="https://unpkg.com/@jspsych-contrib/plugin-survey-likert-sd">
+<script src="https://unpkg.com/@jspsych-contrib/plugin-survey-likert-sd"></script>
 ```
 
 ### Via NPM
@@ -19,7 +19,7 @@ npm install @jspsych-contrib/plugin-survey-likert-sd
 ```
 
 ```js
-import jsPsychSurveyLikertSd from "plugin-survey-likert-sd";
+import jsPsychSurveyLikertSd from "@jspsych-contrib/plugin-survey-likert-sd";
 ```
 
 ## Compatibility
