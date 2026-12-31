@@ -1,4 +1,4 @@
-# plugin-plugin-tower
+# plugin-tower-of-london
 
 ## Overview
 
@@ -9,26 +9,26 @@ A jsPsych plugin for Tower of London/Hanoi style puzzle tasks. Participants move
 ### In browser
 
 ```html
-<script src="https://unpkg.com/@jspsych-contrib/plugin-plugin-tower">
+<script src="https://unpkg.com/@jspsych-contrib/plugin-tower-of-london">
 ```
 
 ### Via NPM
 
 ```
-npm install @jspsych-contrib/plugin-plugin-tower
+npm install @jspsych-contrib/plugin-tower-of-london
 ```
 
 ```js
-import jsPsychPluginTower from "plugin-plugin-tower";
+import jsPsychPluginTower from "@jspsych-contrib/plugin-tower-of-london";
 ```
 
 ## Compatibility
 
-`@jspsych-contrib/plugin-plugin-tower` requires jsPsych v8.0.0 or later.
+`@jspsych-contrib/plugin-tower-of-london` requires jsPsych v8.0.0 or later.
 
 ## Documentation
 
-See [documentation](https://github.com/jspsych/jspsych-contrib/packages/plugin-plugin-tower/README.md)
+See [documentation](https://github.com/jspsych/jspsych-contrib/blob/main/packages/plugin-tower-of-london/docs/plugin-tower-of-london.md)
 
 ## Author / Citation
 

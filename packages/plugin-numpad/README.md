@@ -28,7 +28,7 @@ import jsPsychNumpad from "@jspsych-contrib/plugin-numpad";
 
 ## Documentation
 
-See [documentation](https://github.com/jspsych/jspsych-contrib/packages/plugin-numpad/README.md)
+See [documentation](https://github.com/jspsych/jspsych-contrib/blob/main/packages/plugin-numpad/README.md)
 
 ## Author / Citation
 

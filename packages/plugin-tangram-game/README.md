@@ -26,7 +26,7 @@ npm install @jspsych-contrib/plugin-tangram-game
 
 ## Documentation
 
-See [documentation](https://github.com/jspsych/jspsych-contrib/packages/plugin-tangram-game/docs/plugin-tangram-game.md)
+See [documentation](https://github.com/jspsych/jspsych-contrib/blob/main/packages/plugin-tangram-game/docs/plugin-tangram-game.md)
 
 ## Author / Citation
 

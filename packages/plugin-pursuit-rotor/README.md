@@ -28,7 +28,7 @@ import jsPsychPursuitRotor from "plugin-pursuit-rotor";
 
 ## Documentation
 
-See [documentation](https://github.com/jspsych/jspsych-contrib/packages/plugin-pursuit-rotor/README.md)
+See [documentation](https://github.com/jspsych/jspsych-contrib/blob/main/packages/plugin-pursuit-rotor/README.md)
 
 ## Author / Citation
 

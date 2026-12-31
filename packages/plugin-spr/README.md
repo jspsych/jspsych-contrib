@@ -31,7 +31,7 @@ jsPsych 8.0.0
 
 ## Documentation
 
-See [documentation](https://github.com/jspsych/jspsych-contrib/blob/main/packages/plugin-spr/docs/jspsych-spr.md)
+See [documentation](https://github.com/jspsych/jspsych-contrib/blob/main/packages/plugin-spr/docs/spr.md)
 
 ## Author / Citation
 

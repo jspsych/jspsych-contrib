@@ -28,7 +28,7 @@ import jsPsychPluginColumbiaCardTask from "plugin-columbia-card-task";
 
 ## Documentation
 
-See [documentation](https://github.com/jspsych/jspsych-contrib/packages/plugin-columbia-card-task/README.md)
+See [documentation](https://github.com/jspsych/jspsych-contrib/blob/main/packages/plugin-columbia-card-task/README.md)
 
 ## Author / Citation
 

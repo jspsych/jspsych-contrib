@@ -28,7 +28,7 @@ jsPsych 8.0+
 
 ## Documentation
 
-See [documentation](https://github.com/jspsych/jspsych-contrib/blob/main/packages/plugin-image-click-response/docs/jspsych-image-click-response.md)
+See [documentation](https://github.com/jspsych/jspsych-contrib/blob/main/packages/plugin-image-click-response/docs/image-click-response.md)
 
 ## Author / Citation
 
